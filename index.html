@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bill Splitter - split a restaurant bill item by item</title>
+  <meta name="description" content="Split one restaurant or shop bill item by item, with tax, service charge, tip and rounding. Share the result on WhatsApp. Works offline.">
+  <meta name="theme-color" content="#b45309">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap row">
+      <input id="title" class="title" value="Dinner" aria-label="Bill name">
+      <button type="button" id="reset" class="link">New bill</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Who's eating?</h2>
+      <div id="people" class="people"></div>
+      <form id="add-person" class="inline">
+        <input id="person-name" placeholder="Add a name" autocomplete="off" aria-label="Person name">
+        <button type="submit" class="small">Add</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Items</h2>
+      <p class="hint">Tap names on an item to say who shared it. No names selected means everyone shares it.</p>
+      <div id="items"></div>
+      <button type="button" id="add-item" class="small block">Add item</button>
+    </section>
+
+    <section class="card">
+      <h2>Extras</h2>
+      <div class="grid">
+        <label>Tax %<input id="tax" type="number" inputmode="decimal" min="0" step="0.5"></label>
+        <label>Service charge %<input id="service" type="number" inputmode="decimal" min="0" step="0.5"></label>
+        <label>Discount<span class="pair"><input id="discount" type="number" inputmode="decimal" min="0"><select id="discount-type"><option value="percent">%</option><option value="amount">Rs</option></select></span></label>
+        <label>Tip<span class="pair"><input id="tip" type="number" inputmode="decimal" min="0"><select id="tip-type"><option value="amount">Rs</option><option value="percent">%</option></select></span></label>
+        <label>Tip is split<select id="tip-split"><option value="equal">equally</option><option value="proportional">by what people ate</option></select></label>
+        <label>Round each share to<select id="round"><option value="0">exact</option><option value="1">Rs 1</option><option value="5">Rs 5</option><option value="10">Rs 10</option><option value="50">Rs 50</option><option value="100">Rs 100</option></select></label>
+        <label class="check"><input type="checkbox" id="tax-on-service"> Tax also on service charge</label>
+        <label>Who paid the bill?<select id="payer"></select></label>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <div class="totals"><span>Total</span><strong id="grand">Rs 0</strong></div>
+      <div id="breakdown" class="muted"></div>
+      <div id="shares"></div>
+      <p id="warnings" class="warn"></p>
+      <div class="actions">
+        <a id="whatsapp" class="btn wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <button type="button" id="copy" class="btn">Copy text</button>
+        <button type="button" id="link" class="btn">Copy link</button>
+      </div>
+      <pre id="preview" class="preview"></pre>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Nothing leaves your phone. <a href="https://github.com/mirmueezakhtar/bill-splitter">Source</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
