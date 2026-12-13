@@ -74,7 +74,7 @@ npm test   # Node 22, nothing to install
 
 ## Compared to other apps
 
-- **Splitwise** is great for running balances between friends over time, but you need an account, and itemised splitting of one receipt with tax and service is a paid feature.
+- **Splitwise** is great for running balances between friends over time, but everyone needs an account, and splitting one receipt item by item with tax and service takes a lot of tapping.
 - **The calculator method** (total / people) is quick but unfair when one person had a steak and another had tea.
 
 ## Limitations
